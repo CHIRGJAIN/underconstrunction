@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vedic Vigyanam Explorer Society - Under Construction</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" href="VVES-logo_removebg.png" sizes="256x256" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #1b0f06;              /* deep saffron-tinted base */
+        --bg-alt: rgba(38, 24, 10, 0.74);
+        --accent: #ff9933;          /* saffron */
+        --accent-strong: #cc6f00;
+        --text-primary: #fff8f0;    /* warm white */
+        --text-secondary: rgba(255, 248, 240, 0.78);
+        --panel-border: rgba(255, 153, 51, 0.28);
+        --shadow: 0 26px 90px rgba(15, 9, 4, 0.6);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text-primary);
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Saffron ambient glow + subtle texture (no green) */
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: -25vh;
+        z-index: 0;
+        background:
+          radial-gradient(circle at 18% 25%, rgba(255, 153, 51, 0.22), transparent 55%),
+          radial-gradient(circle at 70% 70%, rgba(255, 204, 128, 0.16), transparent 60%),
+          radial-gradient(circle at 50% 80%, rgba(255, 255, 255, 0.05), transparent 65%),
+          repeating-linear-gradient(45deg, rgba(255,153,51,0.06) 0 2px, rgba(255,153,51,0.02) 2px 6px);
+        pointer-events: none;
+      }
+      body::after { filter: blur(64px); opacity: 0.4; }
+
+      main { position: relative; z-index: 1; display: grid; place-items: center; padding: 4rem 1.5rem 3rem; }
+
+      .shell {
+        width: min(1120px, 100%);
+        border-radius: 36px;
+        border: 1px solid var(--panel-border);
+        background: var(--bg-alt);
+        backdrop-filter: blur(28px);
+        padding: clamp(2.5rem, 3vw + 2rem, 4rem);
+        box-shadow: var(--shadow);
+      }
+
+      .brand { display: grid; gap: 1.1rem; margin-bottom: clamp(2.4rem, 5vw, 3.4rem); }
+      .brand__tagline { text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.78rem; color: var(--text-secondary); }
+      .brand__headline { display: grid; gap: 0.6rem; }
+
+      /* Inline row like Trinix: logo + title on one line */
+      .brand__row { display: inline-flex; align-items: center; gap: 0.8rem; flex-wrap: nowrap; }
+      .brand__logo { width: 64px; height: 64px; flex: 0 0 auto; display: block; object-fit: contain; filter: drop-shadow(0 6px 18px rgba(0,0,0,0.35)); }
+      .brand__headline h1 { margin: 0; font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+      .spotlight { margin-bottom: clamp(2.4rem, 5vw, 3.6rem); display: grid; gap: 1.3rem; position: relative; }
+      .spotlight::before { content: ""; position: absolute; inset: -2.6rem; z-index: -1; background: radial-gradient(circle, rgba(255, 153, 51, 0.22), transparent 70%); filter: blur(10px); opacity: 0.45; }
+      .spotlight h2 { margin: 0; font-size: clamp(1.8rem, 3.8vw, 2.6rem); font-weight: 600; }
+      .spotlight p { margin: 0; color: var(--text-secondary); font-size: 1.05rem; max-width: 680px; line-height: 1.7; }
+
+      .grid { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+      .card { position: relative; border-radius: 24px; padding: 1.6rem; background: linear-gradient(180deg, rgba(27,15,6,0.9), rgba(27,15,6,0.65)); border: 1px solid rgba(255,153,51,0.14); display: grid; gap: 1rem; overflow: hidden; }
+      .card::after { content: ""; position: absolute; inset: -45%; background: radial-gradient(circle at 28% 28%, rgba(255,153,51,0.22), transparent 65%); opacity: 0.45; }
+      .card__title { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.95rem; color: var(--text-secondary); }
+
+      .countdown { display: flex; gap: clamp(1rem, 4vw, 1.6rem); flex-wrap: wrap; justify-content: space-between; }
+      .countdown__block { min-width: 112px; padding: 1rem 1.2rem; border-radius: 20px; background: rgba(255,153,51,0.12); display: grid; gap: 0.4rem; text-align: center; }
+      .countdown__value { font-size: clamp(2rem, 4.2vw, 3rem); font-weight: 700; letter-spacing: 0.04em; }
+      .countdown__label { text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.85rem; color: var(--text-secondary); }
+
+      .progress { height: 11px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+      .progress__bar { height: 100%; width: 68%; background: linear-gradient(90deg, var(--accent), rgba(255,153,51,0.35)); position: relative; }
+      .progress__bar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255, 255, 255, 0.35), transparent 65%); mix-blend-mode: screen; opacity: 0.7; }
+
+      .status-line { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+      .status-line span { font-size: 0.95rem; color: var(--text-secondary); }
+      .status-line strong { color: var(--accent); }
+
+      footer { margin-top: clamp(2.4rem, 5vw, 3.6rem); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.8rem; font-size: 0.86rem; color: var(--text-secondary); }
+      footer strong { color: var(--text-primary); }
+
+      @media (max-width: 640px) {
+        .shell { border-radius: 26px; }
+        .brand__logo { width: 56px; height: 56px; }
+        .brand__headline h1 { font-size: clamp(1.6rem, 5.2vw, 2.2rem); }
+        .countdown { justify-content: flex-start; }
+        .countdown__block { min-width: calc(50% - 0.6rem); }
+      }
+
+      .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="shell" aria-labelledby="vves-heading">
+        <header class="brand">
+          <span class="brand__tagline">Sanskriti &middot; Vigyan &middot; Anveshan</span>
+          <div class="brand__headline">
+            <div class="brand__row">
+              <img class="brand__logo" src="VVES-logo_removebg.png" alt="VVES logo" />
+              <h1 id="vves-heading">Vedic Vigyanam Explorer Society</h1>
+            </div>
+            <p>
+              We are building a new digital home to explore, preserve, and share Vedic knowledge through science, research, and community.
+            </p>
+          </div>
+        </header>
+
+        <div class="spotlight">
+          <h2>Under construction, launching soon</h2>
+          <p>
+            We’re shaping an experience with a Vedic soul and modern engineering — fast, accessible, and thoughtfully curated. The countdown has begun.
+          </p>
+        </div>
+
+        <div class="grid" aria-labelledby="launch-status">
+          <h3 id="launch-status" class="visually-hidden">Launch status</h3>
+
+          <article class="card" aria-label="Launch countdown">
+            <span class="card__title">Launch Window</span>
+            <div class="countdown" data-target="2025-10-29T10:00:00+05:30" role="timer" aria-live="polite">
+              <div class="countdown__block">
+                <span class="countdown__value" data-unit="days">00</span>
+                <span class="countdown__label">Days</span>
+              </div>
+              <div class="countdown__block">
+                <span class="countdown__value" data-unit="hours">00</span>
+                <span class="countdown__label">Hours</span>
+              </div>
+              <div class="countdown__block">
+                <span class="countdown__value" data-unit="minutes">00</span>
+                <span class="countdown__label">Minutes</span>
+              </div>
+              <div class="countdown__block">
+                <span class="countdown__value" data-unit="seconds">00</span>
+                <span class="countdown__label">Seconds</span>
+              </div>
+            </div>
+            <div class="status-line" aria-hidden="true">
+              <span>Projected launch: <strong>29 Oct 2025</strong></span>
+              <span>Timezone: IST (GMT+5:30)</span>
+            </div>
+          </article>
+
+          <article class="card" aria-label="Delivery status">
+            <span class="card__title">Build Progress</span>
+            <div class="status-line">
+              <span>Experience stack completion</span>
+              <span><strong>68%</strong></span>
+            </div>
+            <div class="progress" role="img" aria-label="Progress 68%">
+              <div class="progress__bar"></div>
+            </div>
+            <p>
+              Content architecture, research library indexing, and accessibility compliance are underway.
+            </p>
+          </article>
+        </div>
+
+        <footer>
+          <span>&copy; <strong>Vedic Vigyanam Explorer Society</strong> - India</span>
+        </footer>
+      </section>
+    </main>
+
+    <script>
+      const countdowns = document.querySelectorAll('.countdown');
+      countdowns.forEach((countdown) => {
+        const target = countdown.dataset.target;
+        if (!target) return;
+        const targetDate = new Date(target);
+
+        const units = [
+          { key: 'days', divisor: 24 * 60 * 60 * 1000 },
+          { key: 'hours', divisor: 60 * 60 * 1000, modulo: 24 },
+          { key: 'minutes', divisor: 60 * 1000, modulo: 60 },
+          { key: 'seconds', divisor: 1000, modulo: 60 }
+        ];
+
+        const render = () => {
+          const now = new Date();
+          let diff = targetDate - now;
+          if (diff < 0) diff = 0;
+
+          units.forEach((unit) => {
+            const element = countdown.querySelector(`.countdown__value[data-unit="${unit.key}"]`);
+            if (!element) return;
+            let value = Math.floor(diff / unit.divisor);
+            if (unit.modulo) value %= unit.modulo;
+            element.textContent = value.toString().padStart(2, '0');
+          });
+        };
+
+        render();
+        setInterval(render, 1000);
+      });
+    </script>
+  </body>
+  </html>
